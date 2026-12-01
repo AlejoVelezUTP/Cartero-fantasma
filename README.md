@@ -51,4 +51,4 @@ Tormenta, poca visibilidad y el jefe final: **El Olvido**, que persigue al carte
 
 ## Creadores
 -John Alejandro Velez Losada, alejandro.velez1@utp.edu.co, 1137674019
--Miguel Ángel Leopardo Jiménez, Miguel.leopardo@utp.edu.co
+-Miguel Ángel Leopardo Jiménez, Miguel.leopardo@utp.edu.co, 1089934764
