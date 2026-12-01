@@ -50,7 +50,5 @@ Tormenta, poca visibilidad y el jefe final: **El Olvido**, que persigue al carte
 **Final de la historia:** el cartero abre la carta dorada y descubre que era para él: *"Para mí, el cartero. Gracias por no rendirte. Ya puedes descansar."* El Olvido se disuelve y Villa Olvido recuerda todo.
 
 ## Creadores
-| Nombre       | Código | Correo UTP  | Usuario GitHub |
-| ------------ | ------ | ----------- | -------------- |
-| Integrante 1 |        | @utp.edu.co | AlejoVelezUTP  |
-| Integrante 2 |        | @utp.edu.co |                |
+-John Alejandro Velez Losada
+-Miguel Ángel Leopardo Jiménez 
