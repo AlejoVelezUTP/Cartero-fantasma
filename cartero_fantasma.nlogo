@@ -56,9 +56,18 @@ to setup
 end
 
 to ajustar-dificultad
-  if dificultad = "Fácil"   [ set vidas 5  set mult-tiempo 1.3  set extra-ritmo 1 ]
-  if dificultad = "Normal"  [ set vidas 3  set mult-tiempo 1.0  set extra-ritmo 0 ]
-  if dificultad = "Difícil" [ set vidas 2  set mult-tiempo 0.8  set extra-ritmo -1 ]
+  if dificultad = "Fácil"   [ set vidas 6  set mult-tiempo 1.3  set extra-ritmo 1 ]
+  if dificultad = "Normal"  [ set vidas 4  set mult-tiempo 1.0  set extra-ritmo 0 ]
+  if dificultad = "Difícil" [ set vidas 3  set mult-tiempo 0.8  set extra-ritmo -1 ]
+end
+
+to saltar-nivel
+  if estado != "jugando" [ stop ]
+  if nivel < 5 [
+    set nivel nivel + 1
+    set repetir? true
+    cargar-nivel
+  ]
 end
 
 to ayuda
@@ -186,29 +195,29 @@ to configurar-nivel
   set radio-persecucion 0
   set prob-persecucion 0
   set ritmo-gente 3
-  set ritmo-jefe 3
+  set ritmo-jefe 4
   if nivel = 1 [
     set pendientes 4  set capacidad 3  set limite-tiempo 150  set ritmo-perros 5
     set c-calle (list 58 64 92)  set c-acera (list 86 92 124)  set c-bloque (list 26 34 48)
   ]
   if nivel = 2 [
-    set pendientes 5  set capacidad 3  set limite-tiempo 160  set ritmo-perros 4
-    set radio-persecucion 4  set prob-persecucion 40
+    set pendientes 5  set capacidad 3  set limite-tiempo 180  set ritmo-perros 5
+    set radio-persecucion 3  set prob-persecucion 30
     set c-calle (list 50 62 78)  set c-acera (list 74 88 108)  set c-bloque (list 24 36 42)
   ]
   if nivel = 3 [
-    set pendientes 5  set capacidad 3  set limite-tiempo 170  set ritmo-perros 4
-    set radio-persecucion 6  set prob-persecucion 60  set vision 4
+    set pendientes 5  set capacidad 3  set limite-tiempo 200  set ritmo-perros 5
+    set radio-persecucion 4  set prob-persecucion 40  set vision 7
     set c-calle (list 66 60 90)  set c-acera (list 98 90 126)  set c-bloque (list 32 28 46)
   ]
   if nivel = 4 [
-    set pendientes 6  set capacidad 3  set limite-tiempo 130  set ritmo-perros 4
-    set radio-persecucion 5  set prob-persecucion 50  set ritmo-gente 3
+    set pendientes 6  set capacidad 3  set limite-tiempo 160  set ritmo-perros 5
+    set radio-persecucion 4  set prob-persecucion 35  set ritmo-gente 3
     set c-calle (list 92 72 62)  set c-acera (list 124 100 84)  set c-bloque (list 46 32 30)
   ]
   if nivel = 5 [
-    set pendientes 3  set capacidad 4  set limite-tiempo 200  set ritmo-perros 4
-    set radio-persecucion 6  set prob-persecucion 60  set vision 8
+    set pendientes 3  set capacidad 4  set limite-tiempo 240  set ritmo-perros 5
+    set radio-persecucion 5  set prob-persecucion 45  set vision 10
     set c-calle (list 56 40 66)  set c-acera (list 88 62 100)  set c-bloque (list 32 20 40)
   ]
   set ritmo-perros max (list 2 (ritmo-perros + extra-ritmo))
@@ -622,7 +631,7 @@ end
 
 to golpe
   set vidas vidas - 1
-  set invulnerable 30
+  set invulnerable 50
   if nivel = 5 and not empty? bolsa [ robar-carta ]
   ifelse vidas <= 0
   [ perder "Los guardianes de la noche te alcanzaron. El pueblo quedó en silencio." ]
@@ -669,7 +678,7 @@ to aplicar-vision
     [ set f max (list 0.06 (0.65 - 0.18 * (d - vision))) ]
     set pcolor map [ v -> round (v * f) ] color-base
   ]
-  ask (turtle-set cartas perros gente olvidos) [
+  ask (turtle-set cartas gente) [
     set hidden? (distance jugador > vision)
   ]
 end
@@ -1022,6 +1031,23 @@ mensaje
 0
 1
 11
+
+BUTTON
+10
+497
+200
+530
+Saltar nivel
+saltar-nivel
+NIL
+1
+T
+OBSERVER
+NIL
+NIL
+NIL
+NIL
+1
 @#$#@#$#@
 ## QUÉ ES
 
